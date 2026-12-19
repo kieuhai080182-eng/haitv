@@ -1,10 +1,13 @@
 #EXTM3U
 # HAI TV - TiviMate | 2026-12-19
+# Additional independently sourced public FAST channels; supplied sport playlist reference unavailable for direct comparison.
 # Public broadcaster/FAST endpoints only. Availability and territorial rights may vary.
 # Sources: iptv-org/iptv; freecasthub/public-iptv; provider HLS published in public channel reports.
 # No account credentials, DRM keys, or guaranteed paid channels.
 # Sports update: public FAST and broadcaster feeds, not guaranteed live events. Territorial limits may apply.
 # Premier League, LALIGA and F1 require authorized services; BWF TV is available on YouTube, not a direct M3U stream.
+#EXTINF:-1 group-title="01 - Bi-a",World Billiards (Rakuten TV)
+https://9a81dd4ee3884d0dbcacafaf0d81327a.mediatailor.us-east-1.amazonaws.com/v1/master/04fd913bb278d8775298c26fdca9d9841f37601f/RakutenTV-eu_BilliardsTV/playlist.m3u8
 #EXTINF:-1 tvg-id="BilliardTV.us" group-title="01 - Bi-a",Billiard TV
 https://1621590671.rsc.cdn77.org/HLS/BILLIARDTV.m3u8
 # International sports: free FAST feeds with region-dependent access; NBC Sports NOW carries EPL highlights, not full live EPL matches.
@@ -23,6 +26,8 @@ https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdX
 https://cffda8ff.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c3dvbWVuX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-id="FIFAPlus.uk@Spain" group-title="01 - Bóng đá",FIFA+ tiếng Tây Ban Nha
 https://d63fabad.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWVzX0ZJRkFQbHVzU3BhbmlzaF9ITFM/playlist.m3u8
+#EXTINF:-1 tvg-id="FloRacing.us" group-title="01 - Đua xe",FloRacing 24/7
+https://amg02278-amg02278c1-flosports-worldwide-7592.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="01 - Đua xe",Motorsport.tv
 https://25dee28f.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X01vdG9yc3BvcnR0di0xX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-id="Motorvision.de@SD" group-title="01 - Đua xe",Motorvision TV
@@ -37,6 +42,10 @@ https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/playlist.m3u8
 https://amg01074-fueltv-fueltvemeaen-rakuten-b6j62.amagi.tv/hls/amagi_hls_data_rakutenAA-fueltvemeaen/CDN/master.m3u8
 #EXTINF:-1 tvg-id="TennisChannel.us@SD" group-title="01 - Tennis",Tennis Channel International
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischnlintl-lggb/playlist.m3u8
+#EXTINF:-1 tvg-id="FuboSportsNetwork.us" group-title="01 - Thể thao tổng hợp",Fubo Sports Network
+https://dnf08l6u6uxnz.cloudfront.net/master.m3u8
+#EXTINF:-1 tvg-id="WomensSportsNetwork.us" group-title="01 - Thể thao tổng hợp",Women's Sports Network
+https://d39accvx65hq9o.cloudfront.net/Womens_Sports_Network.m3u8
 #EXTINF:-1 group-title="01 - Thể thao tổng hợp",Esport3
 https://directes-tv-int.3catdirectes.cat/live-content/esport3-hls/master.m3u8
 #EXTINF:-1 group-title="01 - Thể thao tổng hợp",TVRI Sport

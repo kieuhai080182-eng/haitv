@@ -1,5 +1,6 @@
 #EXTM3U
-# HAI TV | TiviMate | 19-12-2026
+# HAI TV | TiviMate | 20-12-2026
+# Phim và giải trí: nguồn FPT Play của kênh truyền hình Việt Nam được công bố trên playlist công khai; chưa xác minh phát hoặc phụ đề từng chương trình.
 # Kiểm tra hình và tiếng theo mẫu. Khả năng xem tùy mạng, khu vực và lịch phát.
 # Nguồn tổng hợp từ IPTV-org và các danh sách M3U công khai. Không bảo đảm quyền xem từng sự kiện.
 #EXTINF:-1 tvg-id="SkySportsNews.uk@SD" tvg-logo="https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1314.png" group-title="01 - Sky Sports",Sky Sports News | Anh
@@ -176,6 +177,16 @@ https://liveh34.vtvprime.vn/hls/HANOI1TV/index.m3u8
 https://live.baolaocai.vn/channel2/stream.m3u8
 #EXTINF:-1 tvg-id="ThaiNguyenTV.vn@SD" group-title="03 - Việt Nam",Thái Nguyên TV
 https://streaming.thainguyentv.vn/hls/livestream.m3u8
+#EXTINF:-1 tvg-id="VinhLongTV1.vn@HD" group-title="04 - Phim và giải trí",THVL1 HD - phim và giải trí
+https://live.fptplay53.net/epzhd2/vinhlong1_vhls.smil/chunklist_b5000000.m3u8
+#EXTINF:-1 tvg-id="VinhLongTV2.vn@SD" group-title="04 - Phim và giải trí",THVL2 HD - phim và giải trí
+https://live.fptplay53.net/epzhd2/vinhlong2_vhls.smil/chunklist_b5000000.m3u8
+#EXTINF:-1 tvg-id="VinhLongTV3.vn@SD" group-title="04 - Phim và giải trí",THVL3 HD - phim truyện
+https://live.fptplay53.net/epzhd2/vinhlong3_vhls.smil/chunklist_b5000000.m3u8
+#EXTINF:-1 tvg-id="HTV2.vn@HD" group-title="04 - Phim và giải trí",HTV2 - Vie Channel (phim và giải trí)
+https://live.fptplay53.net/epzhd1/htv2hd_vhls.smil/chunklist.m3u8
+#EXTINF:-1 tvg-id="HTV3.vn@SD" group-title="04 - Phim và giải trí",HTV3 - phim và giải trí
+https://live.fptplay53.net/epzhd1/htv3_hls.smil/chunklist.m3u8
 #EXTINF:-1 tvg-id="TVBVietnam.vn@SD" group-title="04 - Phim và giải trí",TVB Vietnam
 https://amg01868-amg01868c3-tvbanywhere-us-4491.playouts.now.amagi.tv/playlist/amg01868-tvbusa-tvbvietnam-tvbanywhereus/playlist.m3u8
 #EXTINF:-1 tvg-id="NHKWorldJapan.jp" group-title="05 - Quốc tế",NHK World Japan

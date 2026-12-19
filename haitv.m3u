@@ -3,26 +3,46 @@
 # Public broadcaster/FAST endpoints only. Availability and territorial rights may vary.
 # Sources: iptv-org/iptv; freecasthub/public-iptv; provider HLS published in public channel reports.
 # No account credentials, DRM keys, or guaranteed paid channels.
-#EXTINF:-1 group-title="01 - Thể thao",Red Bull TV
-https://e7c8f7d5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVi0xX0hMUw/playlist.m3u8
-#EXTINF:-1 group-title="01 - Thể thao",FIFA+ English
+# Sports update: public FAST and broadcaster feeds, not guaranteed live events. Territorial limits may apply.
+# Premier League, LALIGA and F1 require authorized services; BWF TV is available on YouTube, not a direct M3U stream.
+#EXTINF:-1 tvg-id="BilliardTV.us" group-title="01 - Bi-a",Billiard TV
+https://1621590671.rsc.cdn77.org/HLS/BILLIARDTV.m3u8
+#EXTINF:-1 group-title="01 - Bóng đá",FIFA+ English
 https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8
-#EXTINF:-1 group-title="01 - Thể thao",FIFA+ Women
+#EXTINF:-1 group-title="01 - Bóng đá",FIFA+ Women
 https://cffda8ff.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c3dvbWVuX0hMUw/playlist.m3u8
-#EXTINF:-1 group-title="01 - Thể thao",Motorsport.tv
+#EXTINF:-1 tvg-id="FIFAPlus.uk@Spain" group-title="01 - Bóng đá",FIFA+ tiếng Tây Ban Nha
+https://d63fabad.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWVzX0ZJRkFQbHVzU3BhbmlzaF9ITFM/playlist.m3u8
+#EXTINF:-1 group-title="01 - Đua xe",Motorsport.tv
 https://25dee28f.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X01vdG9yc3BvcnR0di0xX0hMUw/playlist.m3u8
-#EXTINF:-1 group-title="01 - Thể thao",Esport3
-https://directes-tv-int.3catdirectes.cat/live-content/esport3-hls/master.m3u8
-#EXTINF:-1 group-title="01 - Thể thao",TVRI Sport
-https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8
-#EXTINF:-1 group-title="01 - Thể thao",TDM Sports
-https://live3.tdm.com.mo/ch4/sport_ch4.live/playlist.m3u8
-#EXTINF:-1 group-title="01 - Thể thao",EDGESport
+#EXTINF:-1 tvg-id="Motorvision.de@SD" group-title="01 - Đua xe",Motorvision TV
+https://stream.ads.ottera.tv/playlist.m3u8?network_id=535
+#EXTINF:-1 group-title="01 - Đua xe và thể thao mạo hiểm",Red Bull TV
+https://e7c8f7d5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVi0xX0hMUw/playlist.m3u8
+#EXTINF:-1 group-title="01 - Đua xe và thể thao mạo hiểm",EDGESport
 https://edgesports-sportstribal.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="01 - Thể thao",World of Freesports
+#EXTINF:-1 group-title="01 - Đua xe và thể thao mạo hiểm",World of Freesports
 https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/playlist.m3u8
-#EXTINF:-1 group-title="01 - Thể thao",FUEL TV
+#EXTINF:-1 group-title="01 - Đua xe và thể thao mạo hiểm",FUEL TV
 https://amg01074-fueltv-fueltvemeaen-rakuten-b6j62.amagi.tv/hls/amagi_hls_data_rakutenAA-fueltvemeaen/CDN/master.m3u8
+#EXTINF:-1 tvg-id="TennisChannel.us@SD" group-title="01 - Tennis",Tennis Channel International
+https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischnlintl-lggb/playlist.m3u8
+#EXTINF:-1 group-title="01 - Thể thao tổng hợp",Esport3
+https://directes-tv-int.3catdirectes.cat/live-content/esport3-hls/master.m3u8
+#EXTINF:-1 group-title="01 - Thể thao tổng hợp",TVRI Sport
+https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8
+#EXTINF:-1 group-title="01 - Thể thao tổng hợp",TDM Sports
+https://live3.tdm.com.mo/ch4/sport_ch4.live/playlist.m3u8
+#EXTINF:-1 tvg-id="MoreThanSportsTV.de@SD" group-title="01 - Thể thao tổng hợp",More Than Sports TV
+https://mts1.iptv-playoutcenter.de/mts/mts-web/playlist.m3u8
+#EXTINF:-1 group-title="01 - Thể thao tổng hợp",L’Équipe
+https://dshn8inoshngm.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-gac2i63dmu8b7/LEquipe_FR.m3u8
+#EXTINF:-1 group-title="01 - Thể thao tổng hợp",San Marino RTV Sport
+https://d2hrvno5bw6tg2.cloudfront.net/smrtv-ch02/smil:ch-02.smil/master.m3u8
+#EXTINF:-1 tvg-id="Africa24Sport.fr@SD" group-title="01 - Thể thao tổng hợp",Africa 24 Sport
+https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8
+#EXTINF:-1 tvg-id="TraceSportStars.fr@HD" group-title="01 - Thể thao tổng hợp",Trace Sport Stars – chương trình thể thao
+https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="VTV1.vn@HD" group-title="02 - VTV",VTV1
 https://vtvgolive-failover.vtvdigital.vn/vtvgo/vtv1-manifest.m3u8
 #EXTINF:-1 tvg-id="VTV2.vn@HD" group-title="02 - VTV",VTV2

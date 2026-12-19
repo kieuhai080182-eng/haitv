@@ -7,6 +7,16 @@
 # Premier League, LALIGA and F1 require authorized services; BWF TV is available on YouTube, not a direct M3U stream.
 #EXTINF:-1 tvg-id="BilliardTV.us" group-title="01 - Bi-a",Billiard TV
 https://1621590671.rsc.cdn77.org/HLS/BILLIARDTV.m3u8
+# International sports: free FAST feeds with region-dependent access; NBC Sports NOW carries EPL highlights, not full live EPL matches.
+# EPL live rights by territory: https://www.premierleague.com/en/news/3703577 ; Vietnam FPT Play.
+#EXTINF:-1 tvg-id="CBSSportsGolazoNetwork.us@SD" group-title="01 - Bóng đá",CBS Sports Golazo Network
+https://proped3fhg87.airspace-cdn.cbsivideo.com/golazo-live-dai/master/golazo-live-dai.m3u8
+#EXTINF:-1 tvg-id="beINSPORTSXTRA.us" group-title="01 - Bóng đá",beIN SPORTS XTRA
+https://bein-xtra-bein.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="beINSPORTSXTRAenEspanol.us" group-title="01 - Bóng đá",beIN SPORTS XTRA en Español
+https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8
+#EXTINF:-1 tvg-id="NBCSportsNOW.us@SD" group-title="01 - Bóng đá",NBC Sports NOW - bình luận và highlights Ngoại hạng Anh
+https://xumo-xumoent-vc-122-sjv70.fast.nbcuni.com/live/master.m3u8
 #EXTINF:-1 group-title="01 - Bóng đá",FIFA+ English
 https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8
 #EXTINF:-1 group-title="01 - Bóng đá",FIFA+ Women

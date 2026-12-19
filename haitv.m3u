@@ -1,5 +1,6 @@
 #EXTM3U
 # HAI TV - TiviMate | 2026-12-19
+# Additional curated entries from IPTV-org public Sports and Vietnam playlists; no wholesale import or network-only multicast sources.
 # Additional independently sourced public FAST channels; supplied sport playlist reference unavailable for direct comparison.
 # Public broadcaster/FAST endpoints only. Availability and territorial rights may vary.
 # Sources: iptv-org/iptv; freecasthub/public-iptv; provider HLS published in public channel reports.
@@ -12,6 +13,8 @@ https://9a81dd4ee3884d0dbcacafaf0d81327a.mediatailor.us-east-1.amazonaws.com/v1/
 https://1621590671.rsc.cdn77.org/HLS/BILLIARDTV.m3u8
 # International sports: free FAST feeds with region-dependent access; NBC Sports NOW carries EPL highlights, not full live EPL matches.
 # EPL live rights by territory: https://www.premierleague.com/en/news/3703577 ; Vietnam FPT Play.
+#EXTINF:-1 tvg-id="talkSPORT.uk@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/en/9/9d/Talksport_logo.png" group-title="01 - Bóng đá",talkSPORT - bình luận bóng đá Anh
+https://af7a8b4e.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/TEctZ2JfdGFsa1NQT1JUX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-id="CBSSportsGolazoNetwork.us@SD" group-title="01 - Bóng đá",CBS Sports Golazo Network
 https://proped3fhg87.airspace-cdn.cbsivideo.com/golazo-live-dai/master/golazo-live-dai.m3u8
 #EXTINF:-1 tvg-id="beINSPORTSXTRA.us" group-title="01 - Bóng đá",beIN SPORTS XTRA
@@ -26,6 +29,8 @@ https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdX
 https://cffda8ff.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c3dvbWVuX0hMUw/playlist.m3u8
 #EXTINF:-1 tvg-id="FIFAPlus.uk@Spain" group-title="01 - Bóng đá",FIFA+ tiếng Tây Ban Nha
 https://d63fabad.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWVzX0ZJRkFQbHVzU3BhbmlzaF9ITFM/playlist.m3u8
+#EXTINF:-1 tvg-id="RacerSelect.us@SD" tvg-logo="https://i.imgur.com/CurtYvn.png" group-title="01 - Đua xe",RACER Select
+https://amg00378-amg00378c4-freelivesports-emea-5637.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="FloRacing.us" group-title="01 - Đua xe",FloRacing 24/7
 https://amg02278-amg02278c1-flosports-worldwide-7592.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 group-title="01 - Đua xe",Motorsport.tv
@@ -42,6 +47,10 @@ https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/playlist.m3u8
 https://amg01074-fueltv-fueltvemeaen-rakuten-b6j62.amagi.tv/hls/amagi_hls_data_rakutenAA-fueltvemeaen/CDN/master.m3u8
 #EXTINF:-1 tvg-id="TennisChannel.us@SD" group-title="01 - Tennis",Tennis Channel International
 https://cdn-uw2-prod.tsv2.amagi.tv/linear/amg01444-tennischannelth-tennischnlintl-lggb/playlist.m3u8
+#EXTINF:-1 tvg-id="ACCDigitalNetwork.us@SD" tvg-logo="https://i.imgur.com/V6Kaqha.png" group-title="01 - Thể thao tổng hợp",ACC Digital Network
+https://raycom-accdn-firetv.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="EurovisionSport.uk@Europe" tvg-logo="https://images.ctfassets.net/2b1dkanupt14/1A1Z8Gcn2NkbJRzTjxuj6h/2c14436cdc5b78e746a256e9f0c11a70/eurovision-icon.png" group-title="01 - Thể thao tổng hợp",Eurovision Sport
+https://amg26268-amg26268c34-amgplt0018.playout.now3.amagi.tv/ts-us-e2-n1/playlist/amg26268-amg26268c34-amgplt0018/playlist.m3u8
 #EXTINF:-1 tvg-id="FuboSportsNetwork.us" group-title="01 - Thể thao tổng hợp",Fubo Sports Network
 https://dnf08l6u6uxnz.cloudfront.net/master.m3u8
 #EXTINF:-1 tvg-id="WomensSportsNetwork.us" group-title="01 - Thể thao tổng hợp",Women's Sports Network
@@ -62,6 +71,8 @@ https://d2hrvno5bw6tg2.cloudfront.net/smrtv-ch02/smil:ch-02.smil/master.m3u8
 https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8
 #EXTINF:-1 tvg-id="TraceSportStars.fr@HD" group-title="01 - Thể thao tổng hợp",Trace Sport Stars – chương trình thể thao
 https://lightning-tracesport-samsungau.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="FloHockey.us@HD" tvg-logo="https://images.fubo.tv/channel-config-ui/station-logos/on-dark/flohockey-white.png" group-title="01 - Khúc côn cầu",FloHockey 24/7
+https://amg02278-amg02278c2-flosports-worldwide-9916.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="VTV1.vn@HD" group-title="02 - VTV",VTV1
 https://vtvgolive-failover.vtvdigital.vn/vtvgo/vtv1-manifest.m3u8
 #EXTINF:-1 tvg-id="VTV2.vn@HD" group-title="02 - VTV",VTV2
@@ -70,6 +81,24 @@ https://live.fptplay53.net/live/media/vtv2/live247-hls-avc/index.m3u8
 https://live.fptplay53.net/live/media/vtv3/live247-hls-avc/index.m3u8
 #EXTINF:-1 tvg-id="VTV4.vn@HD" group-title="02 - VTV",VTV4
 https://live.fptplay53.net/live/media/vtv4/live247-hls-avc/index.m3u8
+#EXTINF:-1 tvg-id="TayNinhTV.vn@SD" group-title="03 - Việt Nam",Tây Ninh TV
+https://live-hq.evgcdn.net/live/2851dc2c9af68834814a89e61db0faee561/chunklist.m3u8
+#EXTINF:-1 tvg-id="QuangNgaiTV.vn@HD" group-title="03 - Việt Nam",Quảng Ngãi TV1
+https://live.mediatech.vn/live/285aaa79b4b265a457d81bb72bc32e2c114/chunklist.m3u8
+#EXTINF:-1 tvg-id="NgheAnTV.vn@SD" group-title="03 - Việt Nam",Nghệ An TV
+https://67tz1gnwrvxic.cmccdn.net/hls/NGHEANTV/03.m3u8
+#EXTINF:-1 tvg-id="HaTinhTV.vn@SD" group-title="03 - Việt Nam",Hà Tĩnh TV
+https://cohauw9bgpvod.vcdn.cloud/httv1/index.m3u8
+#EXTINF:-1 tvg-id="DongNaiTV2.vn@SD" group-title="03 - Việt Nam",Đồng Nai TV2
+https://vtvgolive-ott3.vtvdigital.vn/live/dongnai2tv/chunklist_2.m3u8
+#EXTINF:-1 tvg-id="DongNaiTV1.vn@SD" group-title="03 - Việt Nam",Đồng Nai TV1
+https://vtvgolive-ott3.vtvdigital.vn/live/dongnai1tv/chunklist_2.m3u8
+#EXTINF:-1 tvg-id="DienBienTV.vn@SD" group-title="03 - Việt Nam",Điện Biên TV
+https://stream.langsontv.vn/live/2855dfeccb7f49a41a2b0441b3bfeda413c/playlist.m3u8
+#EXTINF:-1 tvg-id="DaNangTV2.vn@SD" group-title="03 - Việt Nam",Đà Nẵng TV2
+https://live.mediatech.vn/live/2859145290d0d7947ef88b6240123b62474/chunklist.m3u8
+#EXTINF:-1 tvg-id="DaNangTV1.vn@SD" group-title="03 - Việt Nam",Đà Nẵng TV1
+https://live.mediatech.vn/live/285b59a111d76974225a8e3004bfc31a509/chunklist.m3u8
 #EXTINF:-1 tvg-id="AnNinhTV.vn@HD" group-title="03 - Việt Nam",ANTV
 https://liveh12.vtvprime.vn/hls/ANNINHTV/index.m3u8
 #EXTINF:-1 tvg-id="QPVN.vn@HD" group-title="03 - Việt Nam",QPVN HD

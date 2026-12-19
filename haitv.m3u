@@ -1,0 +1,65 @@
+#EXTM3U
+# HAI TV - TiviMate | 2026-12-19
+# Public broadcaster/FAST endpoints only. Availability and territorial rights may vary.
+# Sources: iptv-org/iptv; freecasthub/public-iptv; provider HLS published in public channel reports.
+# No account credentials, DRM keys, or guaranteed paid channels.
+#EXTINF:-1 group-title="01 - Thể thao",Red Bull TV
+https://e7c8f7d5.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWdiX1JlZEJ1bGxUVi0xX0hMUw/playlist.m3u8
+#EXTINF:-1 group-title="01 - Thể thao",FIFA+ English
+https://a62dad94.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X0ZJRkFQbHVzRW5nbGlzaF9ITFM/playlist.m3u8
+#EXTINF:-1 group-title="01 - Thể thao",FIFA+ Women
+https://cffda8ff.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9GSUZBUGx1c3dvbWVuX0hMUw/playlist.m3u8
+#EXTINF:-1 group-title="01 - Thể thao",Motorsport.tv
+https://25dee28f.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmFrdXRlblRWLWV1X01vdG9yc3BvcnR0di0xX0hMUw/playlist.m3u8
+#EXTINF:-1 group-title="01 - Thể thao",Esport3
+https://directes-tv-int.3catdirectes.cat/live-content/esport3-hls/master.m3u8
+#EXTINF:-1 group-title="01 - Thể thao",TVRI Sport
+https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8
+#EXTINF:-1 group-title="01 - Thể thao",TDM Sports
+https://live3.tdm.com.mo/ch4/sport_ch4.live/playlist.m3u8
+#EXTINF:-1 group-title="01 - Thể thao",EDGESport
+https://edgesports-sportstribal.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="01 - Thể thao",World of Freesports
+https://mainstreammedia-worldoffreesportsintl-rakuten.amagi.tv/playlist.m3u8
+#EXTINF:-1 group-title="01 - Thể thao",FUEL TV
+https://amg01074-fueltv-fueltvemeaen-rakuten-b6j62.amagi.tv/hls/amagi_hls_data_rakutenAA-fueltvemeaen/CDN/master.m3u8
+#EXTINF:-1 tvg-id="VTV1.vn@HD" group-title="02 - VTV",VTV1
+https://vtvgolive-failover.vtvdigital.vn/vtvgo/vtv1-manifest.m3u8
+#EXTINF:-1 tvg-id="VTV2.vn@HD" group-title="02 - VTV",VTV2
+https://live.fptplay53.net/live/media/vtv2/live247-hls-avc/index.m3u8
+#EXTINF:-1 tvg-id="VTV3.vn@HD" group-title="02 - VTV",VTV3
+https://live.fptplay53.net/live/media/vtv3/live247-hls-avc/index.m3u8
+#EXTINF:-1 tvg-id="VTV4.vn@HD" group-title="02 - VTV",VTV4
+https://live.fptplay53.net/live/media/vtv4/live247-hls-avc/index.m3u8
+#EXTINF:-1 tvg-id="AnNinhTV.vn@HD" group-title="03 - Việt Nam",ANTV
+https://liveh12.vtvprime.vn/hls/ANNINHTV/index.m3u8
+#EXTINF:-1 tvg-id="QPVN.vn@HD" group-title="03 - Việt Nam",QPVN HD
+https://qpvn.vn/live/qpvn/master.m3u8
+#EXTINF:-1 tvg-id="CaMauTV.vn@SD" group-title="03 - Việt Nam",Cà Mau TV
+https://tv.ctvcamau.vn/live/tv/tv.m3u8
+#EXTINF:-1 tvg-id="CanThoTV.vn@SD" group-title="03 - Việt Nam",Cần Thơ TV1
+https://live.canthotv.vn/live/tv/chunklist.m3u8
+#EXTINF:-1 tvg-id="CanThoTV2.vn@SD" group-title="03 - Việt Nam",Can Tho TV 2
+https://live.canthotv.vn/cs2/live.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="CanThoTV3.vn@SD" group-title="03 - Việt Nam",Cần Thơ TV3
+https://live.canthotv.vn/cs3/tv/chunklist.m3u8
+#EXTINF:-1 tvg-id="DakLakTV.vn@HD" group-title="03 - Việt Nam",Đắk Lắk TV
+https://cdn.drt.vn/live/285a27750861b964c27af22091662a74f2f/chunklist.m3u8
+#EXTINF:-1 tvg-id="DongThapTV.vn@SD" group-title="03 - Việt Nam",Đồng Tháp TV1
+https://liveh34.vtvprime.vn/hls/DONGTHAPTV/index.m3u8
+#EXTINF:-1 tvg-id="HanoiTV1.vn@SD" group-title="03 - Việt Nam",HanoiTV1
+https://liveh34.vtvprime.vn/hls/HANOI1TV/index.m3u8
+#EXTINF:-1 tvg-id="LaoCaiTV.vn@HD" group-title="03 - Việt Nam",Lào Cai TV
+https://live.baolaocai.vn/channel2/stream.m3u8
+#EXTINF:-1 tvg-id="ThaiNguyenTV.vn@SD" group-title="03 - Việt Nam",Thái Nguyên TV
+https://streaming.thainguyentv.vn/hls/livestream.m3u8
+#EXTINF:-1 tvg-id="TVBVietnam.vn@SD" group-title="04 - Phim và giải trí",TVB Vietnam
+https://amg01868-amg01868c3-tvbanywhere-us-4491.playouts.now.amagi.tv/playlist/amg01868-tvbusa-tvbvietnam-tvbanywhereus/playlist.m3u8
+#EXTINF:-1 tvg-id="NHKWorldJapan.jp" group-title="05 - Quốc tế",NHK World Japan
+https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8
+#EXTINF:-1 tvg-id="France24English.fr" group-title="05 - Quốc tế",France 24 English
+https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8
+#EXTINF:-1 tvg-id="CGTN.cn" group-title="05 - Quốc tế",CGTN
+https://english-livebkali.cgtn.com/live/encgtn.m3u8
+#EXTINF:-1 tvg-id="TRTWorld.tr" group-title="05 - Quốc tế",TRT World
+https://tv-trtworld.medya.trt.com.tr/master.m3u8

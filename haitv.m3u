@@ -686,3 +686,15 @@ https://live.mnb.mn/hls/mnb_sport.stream.m3u8
 https://stmv1.deportetotal.com.bo/demo/demo/playlist.m3u8
 #EXTINF:-1 group-title="07 - Thể thao thế giới",Talent TV | Sri Lanka
 https://cast.talenttv.lk/hls/mcrlo1ygwpu8x4bj/index.m3u8
+#EXTINF:-1 group-title="08 - Truyền hình Trung Quốc",Baicheng TV | Bạch Thành
+https://stream2.jlntv.cn/baicheng1/sd/live.m3u8
+#EXTINF:-1 group-title="08 - Truyền hình Trung Quốc",CGTN Arabic | Tiếng Ả Rập
+https://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8
+#EXTINF:-1 group-title="08 - Truyền hình Trung Quốc",CGTN Documentary | Phim tài liệu
+https://english-livebkali.cgtn.com/live/doccgtn.m3u8
+#EXTINF:-1 group-title="08 - Truyền hình Trung Quốc",CGTN French | Tiếng Pháp
+https://francais-liveali.cgtn.com/hls/LSvev95OuFZtKLc6CeKEFYXj220802LSTeV6PO0Ut9r71Uq3k5goCA220802cd/playlist.m3u8
+#EXTINF:-1 group-title="08 - Truyền hình Trung Quốc",CGTN Russian | Tiếng Nga
+https://russian-liveali.cgtn.com/hls/LSvexABhNipibK5KRuUkvHZ7220802LSTeze9o8tdFXMHsb1VosgoT220802cd/playlist.m3u8
+#EXTINF:-1 group-title="08 - Truyền hình Trung Quốc",CGTN Spanish | Tiếng Tây Ban Nha
+https://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd/playlist.m3u8

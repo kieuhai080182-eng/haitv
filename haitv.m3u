@@ -680,3 +680,9 @@ https://waypoint-waypointtv-firetv.amagi.tv/playlist.m3u8
 https://streams2.sofast.tv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/e0b81a5c-6ab5-48cd-aaa9-f82de4ab5bf9/manifest.m3u8
 #EXTINF:-1 tvg-id="eSportsMaxTV.ve@SD" tvg-logo="https://i.imgur.com/OprRgQN.png" group-title="07 - Thể thao thế giới",eSports Max TV
 https://cdnlive.klicgo.net/esportsmax/live/playlist_dvr.m3u8
+#EXTINF:-1 group-title="07 - Thể thao thế giới",MNB Sport | Mông Cổ
+https://live.mnb.mn/hls/mnb_sport.stream.m3u8
+#EXTINF:-1 group-title="07 - Thể thao thế giới",DT Play | Bolivia
+https://stmv1.deportetotal.com.bo/demo/demo/playlist.m3u8
+#EXTINF:-1 group-title="07 - Thể thao thế giới",Talent TV | Sri Lanka
+https://cast.talenttv.lk/hls/mcrlo1ygwpu8x4bj/index.m3u8

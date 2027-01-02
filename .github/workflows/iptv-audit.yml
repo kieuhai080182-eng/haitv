@@ -1,0 +1,90 @@
+name: IPTV playlist audit
+on:
+  push:
+    branches: [playlist-audit-20270102]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit stream manifests (no media segments)
+        run: |
+          python3 - <<'PY'
+          import concurrent.futures as cf, urllib.request as u, urllib.parse as p, urllib.error as e, socket, ipaddress, re, json, collections, time
+          from pathlib import Path
+          
+          def public(url):
+              x=p.urlsplit(url)
+              if x.scheme not in ('https','http') or not x.hostname or x.username or x.password or x.port not in (None,80,443):
+                  raise ValueError('unsupported URL')
+              for a in socket.getaddrinfo(x.hostname,x.port or (443 if x.scheme=='https' else 80),type=socket.SOCK_STREAM):
+                  if not ipaddress.ip_address(a[4][0]).is_global: raise ValueError('non-public address')
+          class Redirect(u.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  public(newurl)
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          opener=u.build_opener(Redirect())
+          def request(url,method='HEAD'):
+              public(url)
+              req=u.Request(url,method=method,headers={'User-Agent':'HAI-TV-Playlist-Health/1.0','Accept':'*/*'})
+              with opener.open(req,timeout=7) as res:
+                  c=res.headers.get('Content-Type','').lower()
+                  final=res.geturl()
+                  if method=='HEAD': return c,final,''
+                  if not ('mpegurl' in c or 'dash+xml' in c or p.urlsplit(final).path.lower().endswith(('.m3u8','.mpd'))):
+                      return c,final,''
+                  if c.startswith(('video/','audio/')) and 'mpegurl' not in c: return c,final,''
+                  return c,final,res.read(524288).decode('utf-8-sig','replace')
+          def probe(url,depth=0):
+              c,final,_=request(url) if not p.urlsplit(url).path.lower().endswith(('.m3u8','.mpd')) else ('',url,'')
+              if 'mpegurl' in c or 'dash+xml' in c or p.urlsplit(final).path.lower().endswith(('.m3u8','.mpd')):
+                  c,final,s=request(final,'GET')
+                  if s.lstrip().startswith('#EXTM3U'):
+                      if '#EXTINF:' in s or '#EXT-X-PART:' in s:
+                          if '#EXT-X-ENDLIST' in s: return 'ended'
+                          return 'hls_manifest'
+                      if '#EXT-X-STREAM-INF:' in s and depth<1:
+                          lines=s.splitlines()
+                          for i,l in enumerate(lines[:-1]):
+                              if l.startswith('#EXT-X-STREAM-INF:') and lines[i+1].strip() and not lines[i+1].startswith('#'):
+                                  return probe(p.urljoin(final,lines[i+1].strip()),depth+1)
+                      return 'invalid_manifest'
+                  if '<MPD' in s or re.search(r'<\w+:MPD\b',s): return 'dash_manifest'
+                  return 'invalid_manifest'
+              if c.startswith(('video/','audio/')) or 'octet-stream' in c: return 'head_only'
+              return 'non_media_response'
+          def inspect(url):
+              for attempt in range(2):
+                  try:
+                      result=probe(url)
+                      if result in ('hls_manifest','dash_manifest','head_only'): return result
+                  except e.HTTPError as ex:
+                      result='http_'+str(ex.code)
+                  except (ValueError, socket.gaierror) as ex:
+                      result='unresolved_or_unsupported'
+                  except Exception:
+                      result='network_uncertain'
+                  if attempt==0: time.sleep(0.4)
+              return result
+          lines=Path('haitv.m3u').read_text(encoding='utf-8-sig').splitlines()
+          entries=[]
+          for line in lines:
+              if line.startswith('#EXTINF:'): label=line.rsplit(',',1)[-1]
+              elif line.startswith(('https://','http://')): entries.append((label,line.strip()))
+          urls=list(dict.fromkeys(u for _,u in entries))
+          with cf.ThreadPoolExecutor(max_workers=20) as pool:
+              results=dict(zip(urls,pool.map(inspect,urls)))
+          report=[{'index':i+1,'channel':name,'status':results[url]} for i,(name,url) in enumerate(entries)]
+          totals=dict(collections.Counter(x['status'] for x in report))
+          Path('audit.json').write_text(json.dumps({'total':len(report),'counts':totals,'entries':report},ensure_ascii=False,indent=2),encoding='utf-8')
+          print('AUDIT_JSON='+json.dumps({'total':len(report),'counts':totals,'entries':report},ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iptv-audit
+          path: audit.json
+          retention-days: 7

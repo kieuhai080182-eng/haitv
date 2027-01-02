@@ -1,10 +1,11 @@
 #EXTM3U
 # HAI TV | TiviMate | 02-01-2027
 # Kiểm tra HLS trên máy chủ, không kiểm thử hình/tiếng hoặc quyền phát nội dung.
-# 263 luồng HLS phản hồi; 20 chưa xác minh; 43 giới hạn truy cập; 14 nguồn lỗi.
+# 268 mục HLS phản hồi theo các lượt kiểm tra; 20 chưa xác minh; 43 giới hạn truy cập; 14 nguồn lỗi.
 # VTV6 đã ngừng phát sóng. 3 URL thay bằng nguồn VTV Digital phản hồi HLS.
 # Nhóm 97-99 giữ lại các mục cần kiểm tra, không bảo đảm phát tại Việt Nam.
 # Nguồn KTV Sport và KTV Sport Plus: thay bằng hai biến thể HLS của nhà cung cấp Mangomolo, kiểm tra hai lần.
+# Bổ sung 4 kênh thể thao công khai và 1 nguồn dự phòng beIN XTRA Español; kiểm tra hai lần, media-sequence tăng.
 #EXTINF:-1 tvg-id="beINSPORTSXTRA.us" group-title="01 - beIN Sports",beIN SPORTS XTRA | English
 https://bein-xtra-bein.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="beINSPORTSXTRAenEspanol.us@SD" tvg-logo="https://i.imgur.com/V562tpO.png" group-title="01 - beIN Sports",beIN SPORTS XTRA | Español
@@ -97,6 +98,16 @@ http://38.75.136.137:98/gslb/dsdqpub/fyzq.m3u8?auth=testpub
 https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist_b3500000_t64NzIwcA==.m3u8
 #EXTINF:-1 tvg-id="KTVSport.kw@SD" tvg-logo="https://i.imgur.com/R1hGX1d.png" group-title="01 - Thể thao tổng hợp",Kuwait KTV Sport
 https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8
+#EXTINF:-1 tvg-id="CBSSportsGolazoNetwork.us@SD" tvg-logo="https://i.imgur.com/eMjutHS.png" group-title="01 - Thể thao miễn phí mới",CBS Sports Golazo Network | Bóng đá
+https://dai.google.com/linear/hls/event/7f3Wv6f7QEKfQna22jHqLQ/master.m3u8
+#EXTINF:-1 tvg-id="ElHeddafTV.dz@SD" tvg-logo="https://i.imgur.com/cDkIDIA.png" group-title="01 - Thể thao miễn phí mới",El-Heddaf TV | Bóng đá và tin thể thao
+https://live.elheddaftv.com:8081/elheddaftvlv/index.fmp4.m3u8
+#EXTINF:-1 tvg-id="HTSporTV.tr@SD" tvg-logo="https://www.htspor.com/images/manifest/social-share-logo.png" group-title="01 - Thể thao miễn phí mới",HT Spor TV | Thể thao Thổ Nhĩ Kỳ
+https://ciner.daioncdn.net/ht-spor/ht-spor.m3u8?app=web
+#EXTINF:-1 tvg-id="WillowSports.us@SD" tvg-logo="https://provider-static.plex.tv/epg/cms/production/acf3d1d8-c53e-49ca-86e9-0d9410b106b4/Willow_Sports_dark_Background_1500_1000_color.png" group-title="01 - Thể thao miễn phí mới",Willow Sports | Cricket
+https://d36r8jifhgsk5j.cloudfront.net/Willow_TV1080p.m3u8
+#EXTINF:-1 tvg-id="beINSPORTSXTRAenEspanol.us@SD" tvg-logo="https://i.imgur.com/V562tpO.png" group-title="01 - beIN Sports",beIN SPORTS XTRA | Español (dự phòng)
+https://dc1644a9jazgj.cloudfront.net/beIN_Sports_Xtra_Espanol.m3u8
 #EXTINF:-1 tvg-id="VTV1.vn@HD" group-title="02 - VTV",VTV1
 https://luuchieu.truyenhinhso.vn/media/live/C90B082632CD4A75F4B3EDB3/index.m3u8
 #EXTINF:-1 tvg-id="VTV4.vn@HD" group-title="02 - VTV",VTV4

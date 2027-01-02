@@ -19,7 +19,7 @@ jobs:
           
           def public(url):
               x=p.urlsplit(url)
-              if x.scheme not in ('https','http') or not x.hostname or x.username or x.password or x.port not in (None,80,443):
+              if x.scheme not in ('https','http') or not x.hostname or x.username or x.password:
                   raise ValueError('unsupported URL')
               for a in socket.getaddrinfo(x.hostname,x.port or (443 if x.scheme=='https' else 80),type=socket.SOCK_STREAM):
                   if not ipaddress.ip_address(a[4][0]).is_global: raise ValueError('non-public address')
@@ -44,7 +44,8 @@ jobs:
               if 'mpegurl' in c or 'dash+xml' in c or p.urlsplit(final).path.lower().endswith(('.m3u8','.mpd')):
                   c,final,s=request(final,'GET')
                   if s.lstrip().startswith('#EXTM3U'):
-                      if '#EXTINF:' in s or '#EXT-X-PART:' in s:
+                      if '#EXT-X-KEY:' in s and ('KEYFORMAT=' in s or 'SAMPLE-AES' in s): return 'encrypted_manifest'
+                  if '#EXTINF:' in s or '#EXT-X-PART:' in s:
                           if '#EXT-X-ENDLIST' in s: return 'ended'
                           return 'hls_manifest'
                       if '#EXT-X-STREAM-INF:' in s and depth<1:
@@ -75,6 +76,8 @@ jobs:
           for line in lines:
               if line.startswith('#EXTINF:'): label=line.rsplit(',',1)[-1]
               elif line.startswith(('https://','http://')): entries.append((label,line.strip()))
+          entries=[(str(i+1)+' | '+name,url) for i,(name,url) in enumerate(entries) if i+1 in [57,59,60,61,62,63,64,73,80,81,82,116,120,121,127,129,131,134,135,136,138,140,141,143,144,145,146,147,149,151,153,162,165,166,167,168,173,178,188,189,190,191,198,199,200,201,202,204,211,214,215,218,222,223,224,225,232,241,253,266,267,268,273,288,292,293,300,313]]
+          entries += [(str(i)+' | '+name,url) for i,name,url in [[73,"Đồng Nai TV1 (VTV Digital)","https://vtvgolive-ott3.vtvdigital.vn/live/dongnai1tv/chunklist_2.m3u8"],[73,"Đồng Nai TV1 (VTV Digital AWS)","https://vtvgoliveapp1-aws-plus-tn.vtvdigital.vn/aws-dp/dongnai1tv/playlist.m3u8"],[72,"Đồng Nai TV2 (VTV Digital)","https://vtvgolive-ott3.vtvdigital.vn/live/dongnai2tv/chunklist_2.m3u8"],[78,"QPVN (VTV Prime)","https://liveh12.vtvprime.vn/hls/QPTV/index.m3u8"],[68,"VTV4 (VTV Digital; check DRM)","https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv4/master.m3u8"]]]
           urls=list(dict.fromkeys(u for _,u in entries))
           with cf.ThreadPoolExecutor(max_workers=20) as pool:
               results=dict(zip(urls,pool.map(inspect,urls)))

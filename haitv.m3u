@@ -1,9 +1,10 @@
 #EXTM3U
 # HAI TV | TiviMate | 02-01-2027
 # Kiểm tra HLS trên máy chủ, không kiểm thử hình/tiếng hoặc quyền phát nội dung.
-# 261 luồng HLS phản hồi; 20 chưa xác minh; 45 giới hạn truy cập; 14 nguồn lỗi.
+# 263 luồng HLS phản hồi; 20 chưa xác minh; 43 giới hạn truy cập; 14 nguồn lỗi.
 # VTV6 đã ngừng phát sóng. 3 URL thay bằng nguồn VTV Digital phản hồi HLS.
 # Nhóm 97-99 giữ lại các mục cần kiểm tra, không bảo đảm phát tại Việt Nam.
+# Nguồn KTV Sport và KTV Sport Plus: thay bằng hai biến thể HLS của nhà cung cấp Mangomolo, kiểm tra hai lần.
 #EXTINF:-1 tvg-id="beINSPORTSXTRA.us" group-title="01 - beIN Sports",beIN SPORTS XTRA | English
 https://bein-xtra-bein.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="beINSPORTSXTRAenEspanol.us@SD" tvg-logo="https://i.imgur.com/V562tpO.png" group-title="01 - beIN Sports",beIN SPORTS XTRA | Español
@@ -92,6 +93,10 @@ http://38.75.136.137:98/gslb/dsdqpub/ystq.m3u8?auth=testpub
 http://38.75.136.137:98/gslb/dsdqpub/gefwq.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="CCTVStormFootball.cn@HD" tvg-logo="https://i.imgur.com/Fy6HkX0.png" group-title="01 - Thể thao Trung Quốc",CCTV-Storm Football (1080p)
 http://38.75.136.137:98/gslb/dsdqpub/fyzq.m3u8?auth=testpub
+#EXTINF:-1 tvg-id="KTVSportPlus.kw@SD" tvg-logo="https://i.imgur.com/l4oX0gf.png" group-title="01 - Thể thao tổng hợp",Kuwait KTV Sport Plus
+https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist_b3500000_t64NzIwcA==.m3u8
+#EXTINF:-1 tvg-id="KTVSport.kw@SD" tvg-logo="https://i.imgur.com/R1hGX1d.png" group-title="01 - Thể thao tổng hợp",Kuwait KTV Sport
+https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8
 #EXTINF:-1 tvg-id="VTV1.vn@HD" group-title="02 - VTV",VTV1
 https://luuchieu.truyenhinhso.vn/media/live/C90B082632CD4A75F4B3EDB3/index.m3u8
 #EXTINF:-1 tvg-id="VTV4.vn@HD" group-title="02 - VTV",VTV4
@@ -606,10 +611,6 @@ http://edge01.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_2/index.m3u8
 http://edge01.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_3/index.m3u8
 #EXTINF:-1 tvg-id="beINSportsNews.qa@SD" tvg-logo="https://i.imgur.com/ZNjQzR5.png" group-title="98 - Giới hạn truy cập",beIN SPORTS News
 http://edge01.cdn.omxx.net/live/ar/qa/bein/bein_sports_news/index.m3u8
-#EXTINF:-1 tvg-id="KTVSportPlus.kw@SD" tvg-logo="https://i.imgur.com/l4oX0gf.png" group-title="98 - Giới hạn truy cập",Kuwait KTV Sport Plus
-https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8
-#EXTINF:-1 tvg-id="KTVSport.kw@SD" tvg-logo="https://i.imgur.com/R1hGX1d.png" group-title="98 - Giới hạn truy cập",Kuwait KTV Sport
-https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8
 #EXTINF:-1 tvg-id="AnNinhTV.vn@HD" group-title="98 - Giới hạn truy cập",ANTV
 https://liveh12.vtvprime.vn/hls/ANNINHTV/index.m3u8
 #EXTINF:-1 tvg-id="DongThapTV.vn@SD" group-title="98 - Giới hạn truy cập",Đồng Tháp TV1

@@ -45,7 +45,7 @@ jobs:
                   c,final,s=request(final,'GET')
                   if s.lstrip().startswith('#EXTM3U'):
                       if '#EXT-X-KEY:' in s and ('KEYFORMAT=' in s or 'SAMPLE-AES' in s): return 'encrypted_manifest'
-                  if '#EXTINF:' in s or '#EXT-X-PART:' in s:
+                      if '#EXTINF:' in s or '#EXT-X-PART:' in s:
                           if '#EXT-X-ENDLIST' in s: return 'ended'
                           return 'hls_manifest'
                       if '#EXT-X-STREAM-INF:' in s and depth<1:

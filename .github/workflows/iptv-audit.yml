@@ -1,4 +1,4 @@
-name: IPTV playlist audit
+name: Find public IPTV source alternatives
 on:
   push:
     branches: [playlist-audit-20270102]
@@ -8,86 +8,89 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-      - name: Audit stream manifests (no media segments)
+      - name: Inspect public broadcaster pages and manifest responses
         run: |
           python3 - <<'PY'
-          import concurrent.futures as cf, urllib.request as u, urllib.parse as p, urllib.error as e, socket, ipaddress, re, json, collections, time
+          import urllib.request as u, urllib.parse as p, urllib.error as e, socket, ipaddress, re, json, collections, time, concurrent.futures as cf, html
           from pathlib import Path
-          
           def public(url):
               x=p.urlsplit(url)
-              if x.scheme not in ('https','http') or not x.hostname or x.username or x.password:
-                  raise ValueError('unsupported URL')
+              if x.scheme not in ('https','http') or not x.hostname or x.username or x.password: raise ValueError('unsupported')
               for a in socket.getaddrinfo(x.hostname,x.port or (443 if x.scheme=='https' else 80),type=socket.SOCK_STREAM):
-                  if not ipaddress.ip_address(a[4][0]).is_global: raise ValueError('non-public address')
+                  if not ipaddress.ip_address(a[4][0]).is_global: raise ValueError('non-public')
           class Redirect(u.HTTPRedirectHandler):
               def redirect_request(self,req,fp,code,msg,headers,newurl):
                   public(newurl)
                   return super().redirect_request(req,fp,code,msg,headers,newurl)
           opener=u.build_opener(Redirect())
-          def request(url,method='HEAD'):
+          def get(url, cap=524288):
               public(url)
-              req=u.Request(url,method=method,headers={'User-Agent':'HAI-TV-Playlist-Health/1.0','Accept':'*/*'})
-              with opener.open(req,timeout=7) as res:
-                  c=res.headers.get('Content-Type','').lower()
-                  final=res.geturl()
-                  if method=='HEAD': return c,final,''
-                  if not ('mpegurl' in c or 'dash+xml' in c or p.urlsplit(final).path.lower().endswith(('.m3u8','.mpd'))):
-                      return c,final,''
-                  if c.startswith(('video/','audio/')) and 'mpegurl' not in c: return c,final,''
-                  return c,final,res.read(524288).decode('utf-8-sig','replace')
+              with opener.open(u.Request(url,headers={'User-Agent':'HAI-TV-Playlist-Health/1.0','Accept':'*/*'}),timeout=9) as res:
+                  ct=res.headers.get('Content-Type','').lower()
+                  if ct.startswith(('video/','audio/')) and 'mpegurl' not in ct: raise ValueError('media body skipped')
+                  return res.geturl(),ct,res.read(cap).decode('utf-8-sig','replace')
+          pages={
+           'HanoiTV1':'https://hanoionline.vn/lich-phat-song/HN1.htm',
+           'QPVN':'https://www.qpvn.vn/',
+           'THDT':'https://thdt.vn/',
+           'THVLi':'https://thvli.vn/',
+           'VTV':'https://vtvgo.vn/channel',
+           'ANTV':'https://antv.gov.vn/',
+           'RaiSport':'https://www.raiplay.it/dirette/raisport',
+           'DTPlay':'https://www.deportetotal.com.bo/dtplay/',
+           'RadioTVSerieA':'https://www.legaseriea.it/radiotv',
+           'CRTVSport':'https://www.crtv.cm/live/crtv-sport',
+           'Alkass':'https://www.alkass.net/index?lang=en',
+          }
+          def find(item):
+              name,url=item
+              try:
+                  final,ct,s=get(url,1048576)
+                  s=html.unescape(s.replace('\\/','/'))
+                  # Only publicly embedded absolute playlist links, never signed/query-string URLs.
+                  links=sorted(set(re.findall(r'https?://[^\s<>"\\\x27]+?\.m3u8(?=[\s<>"\\\x27]|$)',s,re.I)))
+                  links=[x for x in links if not re.search(r'/(token|auth|drm|key)/',x,re.I)]
+                  return {'name':name,'page':final,'links':links[:24]}
+              except Exception as ex: return {'name':name,'error':type(ex).__name__,'links':[]}
+          candidates=[
+           ['ANTV','https://live.antv.gov.vn/antv/playlist.m3u8'],
+           ['HanoiTV1','https://cloudstreamhntv.tek4tv.vn/capture/smil:HN1.smil/chunklist_w1502868352_b1064000_slen.m3u8'],
+           ['KTV Sport','https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8'],
+           ['KTV Sport Plus','https://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist_b3500000_t64NzIwcA==.m3u8']
+          ]
           def probe(url,depth=0):
-              c,final,_=request(url) if not p.urlsplit(url).path.lower().endswith(('.m3u8','.mpd')) else ('',url,'')
-              if 'mpegurl' in c or 'dash+xml' in c or p.urlsplit(final).path.lower().endswith(('.m3u8','.mpd')):
-                  c,final,s=request(final,'GET')
-                  if s.lstrip().startswith('#EXTM3U'):
-                      if '#EXT-X-KEY:' in s and ('KEYFORMAT=' in s or 'SAMPLE-AES' in s): return 'encrypted_manifest'
-                      if '#EXTINF:' in s or '#EXT-X-PART:' in s:
-                          if '#EXT-X-ENDLIST' in s: return 'ended'
-                          return 'hls_manifest'
-                      if '#EXT-X-STREAM-INF:' in s and depth<1:
-                          lines=s.splitlines()
-                          for i,l in enumerate(lines[:-1]):
-                              if l.startswith('#EXT-X-STREAM-INF:') and lines[i+1].strip() and not lines[i+1].startswith('#'):
-                                  return probe(p.urljoin(final,lines[i+1].strip()),depth+1)
-                      return 'invalid_manifest'
-                  if '<MPD' in s or re.search(r'<\w+:MPD\b',s): return 'dash_manifest'
-                  return 'invalid_manifest'
-              if c.startswith(('video/','audio/')) or 'octet-stream' in c: return 'head_only'
-              return 'non_media_response'
-          def inspect(url):
-              for attempt in range(2):
-                  try:
-                      result=probe(url)
-                      if result in ('hls_manifest','dash_manifest','head_only'): return result
-                  except e.HTTPError as ex:
-                      result='http_'+str(ex.code)
-                  except (ValueError, socket.gaierror) as ex:
-                      result='unresolved_or_unsupported'
-                  except Exception:
-                      result='network_uncertain'
-                  if attempt==0: time.sleep(0.4)
-              return result
-          lines=Path('haitv.m3u').read_text(encoding='utf-8-sig').splitlines()
-          entries=[]
-          for line in lines:
-              if line.startswith('#EXTINF:'): label=line.rsplit(',',1)[-1]
-              elif line.startswith(('https://','http://')): entries.append((label,line.strip()))
-          entries=[(str(i+1)+' | '+name,url) for i,(name,url) in enumerate(entries) if i+1 in [57,59,60,61,62,63,64,73,80,81,82,116,120,121,127,129,131,134,135,136,138,140,141,143,144,145,146,147,149,151,153,162,165,166,167,168,173,178,188,189,190,191,198,199,200,201,202,204,211,214,215,218,222,223,224,225,232,241,253,266,267,268,273,288,292,293,300,313]]
-          entries += [(str(i)+' | '+name,url) for i,name,url in [[73,"Đồng Nai TV1 (VTV Digital)","https://vtvgolive-ott3.vtvdigital.vn/live/dongnai1tv/chunklist_2.m3u8"],[73,"Đồng Nai TV1 (VTV Digital AWS)","https://vtvgoliveapp1-aws-plus-tn.vtvdigital.vn/aws-dp/dongnai1tv/playlist.m3u8"],[72,"Đồng Nai TV2 (VTV Digital)","https://vtvgolive-ott3.vtvdigital.vn/live/dongnai2tv/chunklist_2.m3u8"],[78,"QPVN (VTV Prime)","https://liveh12.vtvprime.vn/hls/QPTV/index.m3u8"],[68,"VTV4 (VTV Digital; check DRM)","https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv4/master.m3u8"]]]
-          urls=list(dict.fromkeys(u for _,u in entries))
-          with cf.ThreadPoolExecutor(max_workers=20) as pool:
-              results=dict(zip(urls,pool.map(inspect,urls)))
-          report=[{'index':i+1,'channel':name,'status':results[url]} for i,(name,url) in enumerate(entries)]
-          totals=dict(collections.Counter(x['status'] for x in report))
-          Path('audit.json').write_text(json.dumps({'total':len(report),'counts':totals,'entries':report},ensure_ascii=False,indent=2),encoding='utf-8')
-          print('AUDIT_JSON='+json.dumps({'total':len(report),'counts':totals,'entries':report},ensure_ascii=False))
+              final,ct,s=get(url)
+              if not s.lstrip().startswith('#EXTM3U'): return 'not_hls'
+              if re.search(r'#EXT-X-(?:SESSION-)?KEY:.*(?:KEYFORMAT=|SAMPLE-AES|AES-128)',s): return 'encrypted'
+              if '#EXT-X-ENDLIST' in s: return 'ended'
+              if '#EXTINF:' in s or '#EXT-X-PART:' in s: return 'hls_manifest'
+              if depth<2 and '#EXT-X-STREAM-INF:' in s:
+                  lines=s.splitlines()
+                  for i,l in enumerate(lines[:-1]):
+                      if l.startswith('#EXT-X-STREAM-INF:') and lines[i+1].strip() and not lines[i+1].startswith('#'):
+                          return probe(p.urljoin(final,lines[i+1].strip()),depth+1)
+              return 'invalid_manifest'
+          def check(c):
+              name,url=c
+              observations=[]
+              for k in range(2):
+                  try: observations.append(probe(url))
+                  except e.HTTPError as ex: observations.append('http_'+str(ex.code))
+                  except Exception as ex: observations.append(type(ex).__name__)
+                  if k==0: time.sleep(8)
+              return {'name':name,'url':url,'checks':observations}
+          with cf.ThreadPoolExecutor(max_workers=12) as pool: discovered=list(pool.map(find,pages.items()))
+          # Known publisher page references are reported for manual identification; no guessed URL construction.
+          with cf.ThreadPoolExecutor(max_workers=8) as pool: tested=list(pool.map(check,candidates))
+          out={'discovery':discovered,'tested':tested}
+          Path('source-audit.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('SOURCE_AUDIT='+json.dumps(out,ensure_ascii=False))
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: iptv-audit
-          path: audit.json
+          name: source-audit
+          path: source-audit.json
           retention-days: 7
